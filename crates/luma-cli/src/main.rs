@@ -336,6 +336,9 @@ pub enum SubCommand {
         /// Port to listen on
         #[arg(long = "port", default_value_t = 7860)]
         port: u16,
+        /// Automatically open the Web UI URL in the system default browser (xdg-open / open)
+        #[arg(long = "open")]
+        open: bool,
     },
     /// Generate shell completion script
     Completions {
@@ -581,7 +584,7 @@ pub fn build_config_from_cli(cli: &Cli) -> luma_core::Result<DevelopmentConfig> 
             let preset = luma_core::Preset::from_toml_file(&p_path)?;
             preset.apply_to(&mut cfg);
         } else {
-            let presets = luma_core::Preset::built_in_presets();
+            let presets = luma_core::Preset::all_presets();
             let found = presets
                 .into_iter()
                 .find(|p| p.name.eq_ignore_ascii_case(preset_arg))
@@ -799,9 +802,12 @@ fn main() -> ExitCode {
         Some(SubCommand::Benchmark { file, runs, json }) => {
             commands::cmd_benchmark(file.as_deref(), *runs, *json)
         }
-        Some(SubCommand::Serve { path, host, port }) => {
-            commands::cmd_serve(path.as_deref(), host, *port)
-        }
+        Some(SubCommand::Serve {
+            path,
+            host,
+            port,
+            open,
+        }) => commands::cmd_serve(path.as_deref(), host, *port, *open),
         Some(SubCommand::Completions { shell }) => {
             let mut cmd = Cli::command();
             clap_complete::generate(*shell, &mut cmd, "luma", &mut std::io::stdout());

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -24,7 +25,7 @@ import tifffile
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-LUMA = ROOT / "target" / "release" / "luma"
+LUMA = Path(os.environ.get("LUMA_BIN", str(ROOT / "target" / "release" / "luma")))
 
 
 def sha256(path: Path) -> str:
@@ -232,7 +233,12 @@ def main() -> None:
     report["checks"]["raw_immutability"] = {"ok": True}
     report["all_passed"] = True
 
-    out_json = ROOT / "research" / "reports" / "format_and_cli_validation.json"
+    out_json = Path(
+        os.environ.get(
+            "LUMA_VAL_OUT",
+            str(ROOT / "research" / "reports" / "format_and_cli_validation.json"),
+        )
+    )
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))

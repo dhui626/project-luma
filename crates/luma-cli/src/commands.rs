@@ -194,7 +194,7 @@ pub fn cmd_algorithms(json: bool) -> Result<()> {
 }
 
 pub fn cmd_presets(json: bool) -> Result<()> {
-    let presets = Preset::built_in_presets();
+    let presets = Preset::all_presets();
     if json {
         println!("{}", serde_json::to_string_pretty(&presets).unwrap());
     } else {
@@ -211,31 +211,96 @@ pub fn cmd_presets(json: bool) -> Result<()> {
     Ok(())
 }
 
+/// Pure-Rust PATH binary lookup (works on minimal Linux systems without `which`).
+fn find_in_path(bin: &str) -> bool {
+    let Some(path_var) = std::env::var_os("PATH") else {
+        return false;
+    };
+    for dir in std::env::split_paths(&path_var) {
+        let candidate = dir.join(bin);
+        if candidate.is_file() {
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                if let Ok(md) = std::fs::metadata(&candidate) {
+                    if (md.permissions().mode() & 0o111) != 0 {
+                        return true;
+                    }
+                }
+            }
+            #[cfg(not(unix))]
+            {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+fn detected_simd_features() -> Vec<&'static str> {
+    let mut feats = Vec::new();
+    #[cfg(target_arch = "aarch64")]
+    {
+        feats.push("neon");
+    }
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    {
+        if std::arch::is_x86_feature_detected!("sse4.2") {
+            feats.push("sse4.2");
+        }
+        if std::arch::is_x86_feature_detected!("avx2") {
+            feats.push("avx2");
+        }
+        if std::arch::is_x86_feature_detected!("fma") {
+            feats.push("fma");
+        }
+    }
+    feats
+}
+
+fn target_libc_env() -> &'static str {
+    if cfg!(target_env = "musl") {
+        "musl (static)"
+    } else if cfg!(target_env = "gnu") {
+        "gnu (glibc)"
+    } else if cfg!(target_os = "macos") {
+        "darwin"
+    } else if cfg!(target_env = "msvc") {
+        "msvc"
+    } else {
+        "unknown"
+    }
+}
+
 pub fn cmd_doctor(json: bool) -> Result<()> {
     let cpus = std::thread::available_parallelism()
         .map(|n| n.get())
         .unwrap_or(1);
-    let check_bin = |name: &str| -> bool {
-        std::process::Command::new("which")
-            .arg(name)
-            .output()
-            .map(|o| o.status.success())
-            .unwrap_or(false)
-    };
-    let dcraw_emu = check_bin("dcraw_emu");
-    let exiftool = check_bin("exiftool");
-    let avifdec = check_bin("avifdec");
+    let dcraw_emu = find_in_path("dcraw_emu");
+    let darktable_cli = find_in_path("darktable-cli");
+    let exiftool = find_in_path("exiftool");
+    let avifdec = find_in_path("avifdec");
+    let simd = detected_simd_features();
+    let libc_env = target_libc_env();
+    let preset_dirs: Vec<String> = Preset::user_presets_dirs()
+        .into_iter()
+        .map(|p| p.display().to_string())
+        .collect();
 
     let info = serde_json::json!({
         "engine_version": ENGINE_VERSION,
         "os": std::env::consts::OS,
         "arch": std::env::consts::ARCH,
+        "abi": libc_env,
+        "simd": simd,
         "cpu_threads": cpus,
         "rayon_threads": rayon::current_num_threads(),
-        "decoders": ["native-dng (Bayer, Linear, Float, Deflate, Lossy JPEG, GainMap)", "rawler (DNG, ARW, CR2, CR3, NEF, RAF, RW2, ORF, PEF)"],
+        "user_preset_dirs": preset_dirs,
+        "decoders": ["native-dng (Bayer, Linear, Float, LJPEG SOF3+DRI, Deflate, Lossy JPEG, GainMap)", "rawler (DNG, ARW, CR2, CR3, NEF, RAF, RW2, ORF, PEF)"],
         "encoders": ["jpeg (with ICC+EXIF)", "png (8/16-bit + ICC)", "tiff (8/16/32f + ICC)", "avif (ravif)", "webp"],
         "optional_tools": {
             "dcraw_emu": dcraw_emu,
+            "darktable_cli": darktable_cli,
             "exiftool": exiftool,
             "avifdec": avifdec
         }
@@ -244,11 +309,20 @@ pub fn cmd_doctor(json: bool) -> Result<()> {
         println!("{}", serde_json::to_string_pretty(&info).unwrap());
     } else {
         println!("Luma Doctor — v{ENGINE_VERSION}");
-        println!("Platform:        {} ({})", std::env::consts::OS, std::env::consts::ARCH);
+        println!(
+            "Platform:        {} ({}, {})",
+            std::env::consts::OS,
+            std::env::consts::ARCH,
+            libc_env
+        );
+        println!("SIMD features:   {}", if simd.is_empty() { "scalar".to_string() } else { simd.join(", ") });
         println!("CPU threads:     {cpus} (Rayon pool: {})", rayon::current_num_threads());
         println!("Decoders:        native-dng, rawler");
         println!("Encoders:        jpeg, png, tiff, avif, webp");
-        println!("External tools:  dcraw_emu={dcraw_emu}, exiftool={exiftool}, avifdec={avifdec}");
+        if let Some(first_dir) = preset_dirs.first() {
+            println!("User presets:    {first_dir}");
+        }
+        println!("External tools:  dcraw_emu={dcraw_emu}, darktable-cli={darktable_cli}, exiftool={exiftool}, avifdec={avifdec}");
     }
     Ok(())
 }
@@ -378,7 +452,7 @@ pub fn cmd_benchmark(file: Option<&Path>, runs: usize, json: bool) -> Result<()>
     Ok(())
 }
 
-pub fn cmd_serve(path: Option<&Path>, host: &str, port: u16) -> Result<()> {
+pub fn cmd_serve(path: Option<&Path>, host: &str, port: u16, open_browser: bool) -> Result<()> {
     let target = match path {
         Some(p) => p.to_path_buf(),
         None => std::env::current_dir()?,
@@ -403,5 +477,11 @@ pub fn cmd_serve(path: Option<&Path>, host: &str, port: u16) -> Result<()> {
         .enable_all()
         .build()
         .map_err(|e| LumaError::Pipeline(format!("Async runtime init failed: {e}")))?;
-    rt.block_on(luma_server::run_server(host, port, roots, initial_file))
+    rt.block_on(luma_server::run_server(
+        host,
+        port,
+        roots,
+        initial_file,
+        open_browser,
+    ))
 }

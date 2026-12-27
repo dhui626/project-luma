@@ -2,7 +2,7 @@ use crate::config::{AutoDecisions, DevelopmentConfig, RenderingMode};
 use crate::error::{LumaError, Result};
 use crate::{ENGINE_VERSION, RECIPE_SCHEMA_VERSION};
 use serde::{Deserialize, Serialize};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 /// A reusable artistic Preset that retains per-image automatic adaptation.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -43,6 +43,74 @@ impl Preset {
             )));
         }
         Ok(preset)
+    }
+
+    /// Standard platform-appropriate user & system preset directories (XDG Base Directory on Linux).
+    pub fn user_presets_dirs() -> Vec<PathBuf> {
+        let mut dirs = Vec::new();
+        if let Some(xdg) = std::env::var_os("XDG_CONFIG_HOME") {
+            if !xdg.is_empty() {
+                dirs.push(PathBuf::from(xdg).join("luma").join("presets"));
+            }
+        }
+        if let Some(home) = std::env::var_os("HOME") {
+            if !home.is_empty() {
+                let h = PathBuf::from(home);
+                let xdg_default = h.join(".config").join("luma").join("presets");
+                if !dirs.contains(&xdg_default) {
+                    dirs.push(xdg_default);
+                }
+                #[cfg(target_os = "macos")]
+                {
+                    dirs.push(
+                        h.join("Library")
+                            .join("Application Support")
+                            .join("luma")
+                            .join("presets"),
+                    );
+                }
+            }
+        }
+        #[cfg(target_os = "linux")]
+        {
+            dirs.push(PathBuf::from("/usr/local/share/luma/presets"));
+            dirs.push(PathBuf::from("/usr/share/luma/presets"));
+        }
+        dirs
+    }
+
+    /// Return all built-in presets merged with any valid user `.toml` presets found in XDG config dirs.
+    pub fn all_presets() -> Vec<Preset> {
+        let mut presets = Self::built_in_presets();
+        for dir in Self::user_presets_dirs() {
+            let Ok(entries) = std::fs::read_dir(&dir) else {
+                continue;
+            };
+            let mut paths: Vec<PathBuf> = entries
+                .filter_map(|e| e.ok().map(|de| de.path()))
+                .filter(|p| {
+                    p.is_file()
+                        && p.extension()
+                            .and_then(|s| s.to_str())
+                            .map(|e| e.eq_ignore_ascii_case("toml"))
+                            .unwrap_or(false)
+                })
+                .collect();
+            paths.sort();
+            for p in paths {
+                if let Ok(custom) = Self::from_toml_file(&p) {
+                    if let Some(existing) = presets
+                        .iter_mut()
+                        .find(|b| b.name.eq_ignore_ascii_case(&custom.name))
+                    {
+                        *existing = custom;
+                    } else {
+                        presets.push(custom);
+                    }
+                }
+            }
+        }
+        presets
     }
 
     pub fn built_in_presets() -> Vec<Preset> {

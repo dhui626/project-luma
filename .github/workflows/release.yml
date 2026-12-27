@@ -1,0 +1,60 @@
+name: Build Release Artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. 0.1.0)"
+        required: true
+        default: "0.1.0"
+
+jobs:
+  package-linux:
+    name: Package Linux (${{ matrix.arch }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            arch: x86_64
+            deb_arch: amd64
+            musl_target: x86_64-unknown-linux-musl
+          - os: ubuntu-24.04-arm
+            arch: aarch64
+            deb_arch: arm64
+            musl_target: aarch64-unknown-linux-musl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.musl_target }}
+      - name: Install packaging dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools dpkg-dev
+      - name: Build portable Linux glibc & static musl tarballs + Debian package
+        run: |
+          VER="${{ inputs.version }}"
+          ./packaging/linux/build-portable.sh "${VER}"
+          ./packaging/linux/build-portable.sh "${VER}" "${{ matrix.musl_target }}"
+          ./packaging/linux/build-deb.sh "${VER}" "target/${{ matrix.musl_target }}/release/luma" "${{ matrix.deb_arch }}"
+          ./packaging/linux/build-appimage.sh "${VER}" "target/${{ matrix.musl_target }}/release/luma" "${{ matrix.arch }}"
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: luma-linux-${{ matrix.arch }}
+          path: dist/
+
+  package-macos:
+    name: Package macOS (aarch64)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build portable macOS tarball
+        run: ./packaging/linux/build-portable.sh "${{ inputs.version }}"
+      - name: Upload macOS build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: luma-macos-aarch64
+          path: dist/

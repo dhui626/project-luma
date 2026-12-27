@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.projectluma.luma</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <name>Project Luma</name>
+  <summary>Local-first computational RAW photography development engine</summary>
+  <description>
+    <p>
+      Luma develops RAW and DNG photographs into full-resolution, color-managed images
+      completely offline using physically grounded classical color science and signal processing.
+    </p>
+    <p>
+      Features include zero-configuration CLI development, Natural and Vivid rendering modes,
+      versioned TOML recipes, parallel batch processing, and an embedded dark-neutral local Web UI.
+    </p>
+  </description>
+  <launchable type="desktop-id">luma.desktop</launchable>
+  <provides>
+    <binary>luma</binary>
+  </provides>
+  <releases>
+    <release version="0.1.0" date="2026-12-27"/>
+  </releases>
+</component>

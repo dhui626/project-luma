@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Luma RAW Studio
+GenericName=RAW Photo Developer
+Comment=Local-first computational RAW photography development engine
+Exec=luma serve --open %f
+Icon=luma
+Terminal=false
+Categories=Graphics;Photography;RasterGraphics;
+MimeType=image/x-adobe-dng;image/x-sony-arw;image/x-canon-cr2;image/x-canon-cr3;image/x-nikon-nef;image/x-fuji-raf;image/x-panasonic-rw2;image/x-olympus-orf;image/x-pentax-pef;
+Keywords=RAW;DNG;Photography;Develop;Color;
+StartupNotify=true

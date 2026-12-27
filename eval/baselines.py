@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -27,11 +28,33 @@ def detect_baselines() -> dict[str, Any]:
     else:
         info["libraw_dcraw_emu"] = {"available": False}
 
-    swift = shutil.which("swift")
-    info["macos_cirawfilter"] = {"path": swift, "available": bool(swift)}
+    dt = shutil.which("darktable-cli")
+    info["darktable_cli"] = {"path": dt, "available": bool(dt)}
+
+    if sys.platform == "darwin":
+        clang = shutil.which("clang")
+        info["macos_cirawfilter"] = {"path": clang, "available": bool(clang)}
+    else:
+        info["macos_cirawfilter"] = {"available": False, "reason": f"macOS only (host: {sys.platform})"}
     info["exiftool"] = {"path": shutil.which("exiftool"), "available": bool(shutil.which("exiftool"))}
     info["avifdec"] = {"path": shutil.which("avifdec"), "available": bool(shutil.which("avifdec"))}
     return info
+
+
+def run_darktable_baseline(raw_path: Path, out_jpg: Path) -> dict[str, Any]:
+    """Run darktable-cli default rendering baseline when installed (common on Linux)."""
+    dt = shutil.which("darktable-cli")
+    if not dt:
+        return {"ok": False, "error": "darktable-cli not found"}
+    out_jpg.parent.mkdir(parents=True, exist_ok=True)
+    if out_jpg.exists():
+        out_jpg.unlink()
+    t0 = time.perf_counter()
+    proc = subprocess.run([dt, str(raw_path), str(out_jpg)], capture_output=True, text=True, timeout=60)
+    elapsed_ms = (time.perf_counter() - t0) * 1000.0
+    if proc.returncode != 0 or not out_jpg.exists():
+        return {"ok": False, "elapsed_ms": elapsed_ms, "error": proc.stderr.strip()[:200]}
+    return {"ok": True, "elapsed_ms": round(elapsed_ms, 1), "output": str(out_jpg)}
 
 
 def run_libraw_baseline(raw_path: Path, out_tiff: Path, *, linear_16bit: bool = False) -> dict[str, Any]:
@@ -148,6 +171,9 @@ def run_macos_ciraw_baseline(raw_path: Path, out_jpg: Path) -> dict[str, Any]:
                 }
         except Exception:
             pass
+
+    if sys.platform != "darwin":
+        return {"ok": False, "error": f"CIRAWFilter is macOS-only (host: {sys.platform})"}
 
     helper = _ensure_ciraw_binary()
     if not helper:

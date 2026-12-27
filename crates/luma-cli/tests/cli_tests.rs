@@ -162,3 +162,91 @@ fn cli_develop_all_formats_recipe_and_stdout() {
 
     let _ = std::fs::remove_dir_all(&tmp);
 }
+
+#[test]
+fn cli_xdg_user_presets_and_doctor_metadata() {
+    let tmp = std::env::temp_dir().join(format!("luma-xdg-test-{}", std::process::id()));
+    let preset_dir = tmp.join("luma").join("presets");
+    let _ = std::fs::remove_dir_all(&tmp);
+    std::fs::create_dir_all(&preset_dir).unwrap();
+
+    let custom_toml = r#"
+schema_version = 1
+name = "nordic-test"
+description = "Custom XDG user preset for Linux/macOS verification"
+mode = "vivid"
+strength = 65.0
+global_only = false
+
+[adjustments]
+exposure = 0.15
+contrast = 10.0
+highlights = -10.0
+shadows = 8.0
+whites = 0.0
+blacks = 0.0
+saturation = -5.0
+vibrance = 10.0
+warmth = -4.0
+clarity = 6.0
+texture = 4.0
+local_contrast = 0.0
+dehaze = 0.0
+strength = 65.0
+"#;
+    std::fs::write(preset_dir.join("nordic-test.toml"), custom_toml).unwrap();
+
+    // 1. Verify `luma presets --json` discovers custom preset from XDG_CONFIG_HOME
+    let out = Command::new(luma_bin())
+        .env("XDG_CONFIG_HOME", &tmp)
+        .args(["presets", "--json"])
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    let presets: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    let arr = presets.as_array().unwrap();
+    assert!(
+        arr.iter().any(|p| p["name"] == "nordic-test"),
+        "XDG user preset must be discovered by `luma presets`"
+    );
+
+    // 2. Verify `luma doctor --json` reports os, arch, abi, simd, and XDG user_preset_dirs
+    let doc_out = Command::new(luma_bin())
+        .env("XDG_CONFIG_HOME", &tmp)
+        .args(["doctor", "--json"])
+        .output()
+        .unwrap();
+    assert!(doc_out.status.success());
+    let doc: serde_json::Value = serde_json::from_slice(&doc_out.stdout).unwrap();
+    assert!(doc["abi"].is_string());
+    assert!(doc["simd"].is_array());
+    let dirs = doc["user_preset_dirs"].as_array().unwrap();
+    assert!(dirs
+        .iter()
+        .any(|d| d.as_str().unwrap_or("").contains("luma/presets")));
+
+    // 3. If synthetic fixture exists, verify `--preset nordic-test` executes cleanly
+    let dng = synth_dir().join("colorchecker_d65.dng");
+    if dng.exists() {
+        let out_img = tmp.join("nordic.jpg");
+        let run = Command::new(luma_bin())
+            .env("XDG_CONFIG_HOME", &tmp)
+            .args([
+                dng.to_str().unwrap(),
+                "--preset",
+                "nordic-test",
+                "-o",
+                out_img.to_str().unwrap(),
+            ])
+            .output()
+            .unwrap();
+        assert!(
+            run.status.success(),
+            "Developing with XDG user preset failed: {}",
+            String::from_utf8_lossy(&run.stderr)
+        );
+        assert!(out_img.exists());
+    }
+
+    let _ = std::fs::remove_dir_all(&tmp);
+}

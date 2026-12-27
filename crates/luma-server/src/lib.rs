@@ -553,7 +553,7 @@ async fn api_upload(
 }
 
 async fn api_presets() -> Json<Vec<Preset>> {
-    Json(Preset::built_in_presets())
+    Json(Preset::all_presets())
 }
 
 #[derive(Deserialize)]
@@ -601,11 +601,23 @@ pub fn build_router(state: ServerState) -> Router {
         .with_state(state)
 }
 
+fn try_open_browser(url: &str) {
+    #[cfg(target_os = "linux")]
+    let _ = std::process::Command::new("xdg-open").arg(url).spawn();
+    #[cfg(target_os = "macos")]
+    let _ = std::process::Command::new("open").arg(url).spawn();
+    #[cfg(target_os = "windows")]
+    let _ = std::process::Command::new("cmd")
+        .args(["/C", "start", "", url])
+        .spawn();
+}
+
 pub async fn run_server(
     host: &str,
     port: u16,
     roots: Vec<PathBuf>,
     initial_file: Option<PathBuf>,
+    open_browser: bool,
 ) -> luma_core::Result<()> {
     let upload_dir = std::env::temp_dir().join(format!("luma-serve-uploads-{}", std::process::id()));
     let _ = std::fs::create_dir_all(&upload_dir);
@@ -622,8 +634,12 @@ pub async fn run_server(
 
     let listener = tokio::net::TcpListener::bind(addr).await?;
     let actual_addr = listener.local_addr()?;
-    eprintln!("Luma Web UI listening on http://{actual_addr}");
+    let url = format!("http://{actual_addr}");
+    eprintln!("Luma Web UI listening on {url}");
     eprintln!("Press Ctrl+C to stop.");
+    if open_browser {
+        try_open_browser(&url);
+    }
 
     let shutdown = async {
         let _ = tokio::signal::ctrl_c().await;
