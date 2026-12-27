@@ -1,0 +1,633 @@
+{
+  "experiment": "exp-006-held-out-final",
+  "timestamp": "2026-12-27 17:57:38",
+  "synthetic": {
+    "baselines_detected": {
+      "libraw_dcraw_emu": {
+        "path": "/opt/homebrew/bin/dcraw_emu",
+        "available": true,
+        "header": "dcraw_emu: almost complete dcraw emulator Usage:  /opt/homebrew/bin/dcraw_emu [OPTION]... [FILE]..."
+      },
+      "macos_cirawfilter": {
+        "path": "/usr/bin/swift",
+        "available": true
+      },
+      "exiftool": {
+        "path": "/opt/homebrew/bin/exiftool",
+        "available": true
+      },
+      "avifdec": {
+        "path": "/opt/homebrew/bin/avifdec",
+        "available": true
+      }
+    },
+    "color_accuracy": {
+      "d65": {
+        "luma": {
+          "mean_de00": 0.016493057779153022,
+          "median_de00": 0.010315460713441915,
+          "p95_de00": 0.03234956524486719,
+          "max_de00": 0.1244712702861307,
+          "neutral_mean_de00": 0.03307156411124329,
+          "skin_mean_de00": 0.021776672040960704,
+          "exposure_scale": 1.0869713347178063,
+          "per_patch_de00": {
+            "Dark Skin": 0.033,
+            "Light Skin": 0.011,
+            "Blue Sky": 0.006,
+            "Foliage": 0.011,
+            "Blue Flower": 0.005,
+            "Bluish Green": 0.011,
+            "Orange": 0.006,
+            "Purplish Blue": 0.007,
+            "Moderate Red": 0.006,
+            "Purple": 0.007,
+            "Yellow Green": 0.005,
+            "Orange Yellow": 0.011,
+            "Blue": 0.006,
+            "Green": 0.01,
+            "Red": 0.03,
+            "Yellow": 0.008,
+            "Magenta": 0.008,
+            "Cyan": 0.017,
+            "White 9.5": 0.019,
+            "Neutral 8": 0.013,
+            "Neutral 6.5": 0.008,
+            "Neutral 5": 0.018,
+            "Neutral 3.5": 0.016,
+            "Black 2": 0.124
+          },
+          "elapsed_ms": 30.6
+        },
+        "libraw": {
+          "mean_de00": 0.015520619595700336,
+          "median_de00": 0.009053162294665495,
+          "p95_de00": 0.030502879587282063,
+          "max_de00": 0.13063795522955848,
+          "neutral_mean_de00": 0.03316132859918198,
+          "skin_mean_de00": 0.01908031711079245,
+          "exposure_scale": 1.087076375939012,
+          "per_patch_de00": {
+            "Dark Skin": 0.031,
+            "Light Skin": 0.007,
+            "Blue Sky": 0.003,
+            "Foliage": 0.013,
+            "Blue Flower": 0.007,
+            "Bluish Green": 0.006,
+            "Orange": 0.003,
+            "Purplish Blue": 0.009,
+            "Moderate Red": 0.011,
+            "Purple": 0.007,
+            "Yellow Green": 0.005,
+            "Orange Yellow": 0.007,
+            "Blue": 0.002,
+            "Green": 0.009,
+            "Red": 0.028,
+            "Yellow": 0.009,
+            "Magenta": 0.003,
+            "Cyan": 0.012,
+            "White 9.5": 0.009,
+            "Neutral 8": 0.009,
+            "Neutral 6.5": 0.005,
+            "Neutral 5": 0.024,
+            "Neutral 3.5": 0.022,
+            "Black 2": 0.131
+          },
+          "elapsed_ms": 31.8
+        }
+      },
+      "stda": {
+        "luma": {
+          "mean_de00": 0.015371071613631377,
+          "median_de00": 0.013841647957428082,
+          "p95_de00": 0.0312757941027744,
+          "max_de00": 0.03800760384093958,
+          "neutral_mean_de00": 0.02325302032954819,
+          "skin_mean_de00": 0.013662844520574693,
+          "exposure_scale": 1.086956698889017,
+          "per_patch_de00": {
+            "Dark Skin": 0.013,
+            "Light Skin": 0.014,
+            "Blue Sky": 0.013,
+            "Foliage": 0.015,
+            "Blue Flower": 0.009,
+            "Bluish Green": 0.019,
+            "Orange": 0.025,
+            "Purplish Blue": 0.004,
+            "Moderate Red": 0.032,
+            "Purple": 0.018,
+            "Yellow Green": 0.006,
+            "Orange Yellow": 0.005,
+            "Blue": 0.004,
+            "Green": 0.018,
+            "Red": 0.008,
+            "Yellow": 0.005,
+            "Magenta": 0.012,
+            "Cyan": 0.008,
+            "White 9.5": 0.028,
+            "Neutral 8": 0.017,
+            "Neutral 6.5": 0.005,
+            "Neutral 5": 0.038,
+            "Neutral 3.5": 0.024,
+            "Black 2": 0.027
+          },
+          "elapsed_ms": 21.2
+        },
+        "libraw": {
+          "mean_de00": 2.6249143748640806,
+          "median_de00": 2.5961024321207957,
+          "p95_de00": 5.99009118059435,
+          "max_de00": 6.264777399717648,
+          "neutral_mean_de00": 0.03422915668704489,
+          "skin_mean_de00": 1.9480614767623745,
+          "exposure_scale": 1.0870244134793565,
+          "per_patch_de00": {
+            "Dark Skin": 1.858,
+            "Light Skin": 2.038,
+            "Blue Sky": 2.416,
+            "Foliage": 3.139,
+            "Blue Flower": 2.584,
+            "Bluish Green": 2.608,
+            "Orange": 3.376,
+            "Purplish Blue": 3.604,
+            "Moderate Red": 3.552,
+            "Purple": 2.238,
+            "Yellow Green": 6.265,
+            "Orange Yellow": 4.573,
+            "Blue": 3.751,
+            "Green": 4.782,
+            "Red": 4.291,
+            "Yellow": 6.203,
+            "Magenta": 3.173,
+            "Cyan": 2.341,
+            "White 9.5": 0.072,
+            "Neutral 8": 0.009,
+            "Neutral 6.5": 0.01,
+            "Neutral 5": 0.077,
+            "Neutral 3.5": 0.013,
+            "Black 2": 0.026
+          },
+          "elapsed_ms": 27.9
+        }
+      }
+    },
+    "demosaicing": {
+      "bilinear": {
+        "linear_psnr_db": 16.449871223268488,
+        "ssim": 0.787615488549782,
+        "false_color_star_rms": 0.10672930154939254,
+        "false_color_zoneplate_rms": 0.5017295087803976,
+        "zipper_rms": 0.021380976563217795,
+        "mtf50_cy_per_px": 0.2962,
+        "overshoot_pct": 0.0,
+        "elapsed_ms": 18.8
+      },
+      "vng": {
+        "linear_psnr_db": 18.462387198408333,
+        "ssim": 0.8594253352290319,
+        "false_color_star_rms": 0.08152745428467878,
+        "false_color_zoneplate_rms": 0.381176489817153,
+        "zipper_rms": 0.016716331140604637,
+        "mtf50_cy_per_px": 0.3667,
+        "overshoot_pct": 0.0,
+        "elapsed_ms": 31.2
+      },
+      "rcd": {
+        "linear_psnr_db": 20.012584792976437,
+        "ssim": 0.8822624852492346,
+        "false_color_star_rms": 0.03597677443026942,
+        "false_color_zoneplate_rms": 0.24472581367170645,
+        "zipper_rms": 0.006568383542881849,
+        "mtf50_cy_per_px": 0.6002,
+        "overshoot_pct": 0.0,
+        "elapsed_ms": 22.7
+      },
+      "amaze": {
+        "linear_psnr_db": 20.23792254309402,
+        "ssim": 0.8843842672804484,
+        "false_color_star_rms": 0.03320447783996452,
+        "false_color_zoneplate_rms": 0.23298982065329066,
+        "zipper_rms": 0.0065710678509654195,
+        "mtf50_cy_per_px": 0.6003,
+        "overshoot_pct": 0.0,
+        "elapsed_ms": 23.5
+      },
+      "lmmse": {
+        "linear_psnr_db": 20.00586551863167,
+        "ssim": 0.8650380014285418,
+        "false_color_star_rms": 0.027305272201467678,
+        "false_color_zoneplate_rms": 0.21705805441469705,
+        "zipper_rms": 0.006459129997703325,
+        "mtf50_cy_per_px": 0.5905,
+        "overshoot_pct": 0.0,
+        "elapsed_ms": 24.3
+      }
+    },
+    "highlight_reconstruction": {
+      "off": {
+        "magenta_cast_mean": 0.0561,
+        "magenta_cast_p95": 0.2033,
+        "clipped_chroma_rmse": 0.0675,
+        "elapsed_ms": 21.4
+      },
+      "clip": {
+        "magenta_cast_mean": 0.0062,
+        "magenta_cast_p95": 0.0224,
+        "clipped_chroma_rmse": 0.0466,
+        "elapsed_ms": 21.2
+      },
+      "ratio": {
+        "magenta_cast_mean": 0.0082,
+        "magenta_cast_p95": 0.0224,
+        "clipped_chroma_rmse": 0.0386,
+        "elapsed_ms": 20.6
+      },
+      "inpaint-opposed": {
+        "magenta_cast_mean": 0.0081,
+        "magenta_cast_p95": 0.0224,
+        "clipped_chroma_rmse": 0.0385,
+        "elapsed_ms": 22.4
+      },
+      "guided-laplacian": {
+        "magenta_cast_mean": 0.0084,
+        "magenta_cast_p95": 0.0225,
+        "clipped_chroma_rmse": 0.0384,
+        "elapsed_ms": 22.1
+      }
+    },
+    "denoising": {
+      "iso400": {
+        "off": {
+          "psnr_db": 37.896,
+          "ssim": 0.9381,
+          "ms_ssim": 0.9938,
+          "flat_luma_noise_std": 0.00618,
+          "flat_chroma_noise_std": 0.0097,
+          "shadow_bias": -0.0,
+          "texture_std_retention": 1.128,
+          "elapsed_ms": 22.9
+        },
+        "fast": {
+          "psnr_db": 40.96,
+          "ssim": 0.9608,
+          "ms_ssim": 0.9942,
+          "flat_luma_noise_std": 0.0062,
+          "flat_chroma_noise_std": 0.00624,
+          "shadow_bias": -4e-05,
+          "texture_std_retention": 1.114,
+          "elapsed_ms": 20.9
+        },
+        "wavelet": {
+          "psnr_db": 38.909,
+          "ssim": 0.9528,
+          "ms_ssim": 0.9941,
+          "flat_luma_noise_std": 0.00599,
+          "flat_chroma_noise_std": 0.00445,
+          "shadow_bias": -5e-05,
+          "texture_std_retention": 1.125,
+          "elapsed_ms": 29.0
+        },
+        "wavelet-nlm": {
+          "psnr_db": 39.517,
+          "ssim": 0.9656,
+          "ms_ssim": 0.9959,
+          "flat_luma_noise_std": 0.00439,
+          "flat_chroma_noise_std": 0.00416,
+          "shadow_bias": -7e-05,
+          "texture_std_retention": 1.121,
+          "elapsed_ms": 43.7
+        }
+      },
+      "iso1600": {
+        "off": {
+          "psnr_db": 33.786,
+          "ssim": 0.8366,
+          "ms_ssim": 0.9783,
+          "flat_luma_noise_std": 0.01258,
+          "flat_chroma_noise_std": 0.01884,
+          "shadow_bias": 0.00029,
+          "texture_std_retention": 1.153,
+          "elapsed_ms": 23.0
+        },
+        "fast": {
+          "psnr_db": 35.817,
+          "ssim": 0.8808,
+          "ms_ssim": 0.9794,
+          "flat_luma_noise_std": 0.01213,
+          "flat_chroma_noise_std": 0.01128,
+          "shadow_bias": 0.00019,
+          "texture_std_retention": 1.134,
+          "elapsed_ms": 22.5
+        },
+        "wavelet": {
+          "psnr_db": 36.156,
+          "ssim": 0.8918,
+          "ms_ssim": 0.9809,
+          "flat_luma_noise_std": 0.01148,
+          "flat_chroma_noise_std": 0.00629,
+          "shadow_bias": 9e-05,
+          "texture_std_retention": 1.131,
+          "elapsed_ms": 29.8
+        },
+        "wavelet-nlm": {
+          "psnr_db": 37.849,
+          "ssim": 0.9409,
+          "ms_ssim": 0.9887,
+          "flat_luma_noise_std": 0.00752,
+          "flat_chroma_noise_std": 0.00587,
+          "shadow_bias": 1e-05,
+          "texture_std_retention": 1.088,
+          "elapsed_ms": 43.9
+        }
+      },
+      "iso6400": {
+        "off": {
+          "psnr_db": 28.523,
+          "ssim": 0.6268,
+          "ms_ssim": 0.931,
+          "flat_luma_noise_std": 0.02521,
+          "flat_chroma_noise_std": 0.03813,
+          "shadow_bias": 0.00191,
+          "texture_std_retention": 1.23,
+          "elapsed_ms": 22.5
+        },
+        "fast": {
+          "psnr_db": 31.06,
+          "ssim": 0.7461,
+          "ms_ssim": 0.9454,
+          "flat_luma_noise_std": 0.02013,
+          "flat_chroma_noise_std": 0.02406,
+          "shadow_bias": 0.00116,
+          "texture_std_retention": 1.108,
+          "elapsed_ms": 24.8
+        },
+        "wavelet": {
+          "psnr_db": 34.25,
+          "ssim": 0.8846,
+          "ms_ssim": 0.9652,
+          "flat_luma_noise_std": 0.01171,
+          "flat_chroma_noise_std": 0.01353,
+          "shadow_bias": 0.00035,
+          "texture_std_retention": 0.872,
+          "elapsed_ms": 31.0
+        },
+        "wavelet-nlm": {
+          "psnr_db": 34.919,
+          "ssim": 0.9053,
+          "ms_ssim": 0.9727,
+          "flat_luma_noise_std": 0.01007,
+          "flat_chroma_noise_std": 0.01327,
+          "shadow_bias": -2e-05,
+          "texture_std_retention": 0.981,
+          "elapsed_ms": 42.6
+        }
+      }
+    },
+    "tone_mapping": {
+      "agx": {
+        "gray_monotonicity_violations": 0,
+        "gray_min": 0.0039,
+        "gray_max": 0.9221,
+        "gray_max_step_banding": 0.0043,
+        "mean_hue_stability_deg": 2.78,
+        "elapsed_ms": 17.0
+      },
+      "sigmoid": {
+        "gray_monotonicity_violations": 0,
+        "gray_min": 0.0039,
+        "gray_max": 0.9163,
+        "gray_max_step_banding": 0.0042,
+        "mean_hue_stability_deg": 2.58,
+        "elapsed_ms": 17.7
+      },
+      "filmic": {
+        "gray_monotonicity_violations": 0,
+        "gray_min": 0.0157,
+        "gray_max": 0.9249,
+        "gray_max_step_banding": 0.0041,
+        "mean_hue_stability_deg": 2.56,
+        "elapsed_ms": 16.3
+      },
+      "reinhard": {
+        "gray_monotonicity_violations": 0,
+        "gray_min": 0.0197,
+        "gray_max": 0.8877,
+        "gray_max_step_banding": 0.0061,
+        "mean_hue_stability_deg": 2.07,
+        "elapsed_ms": 16.9
+      }
+    },
+    "sharpening": {
+      "off": {
+        "mtf50_cy_per_px": 0.3597,
+        "overshoot_pct": 0.13,
+        "undershoot_pct": 0.15,
+        "halo_width_px": 2.0,
+        "elapsed_ms": 33.8
+      },
+      "natural_auto": {
+        "mtf50_cy_per_px": 0.4136,
+        "overshoot_pct": 1.18,
+        "undershoot_pct": 1.34,
+        "halo_width_px": 1.75,
+        "elapsed_ms": 35.7
+      },
+      "vivid_auto": {
+        "mtf50_cy_per_px": 0.5433,
+        "overshoot_pct": 3.05,
+        "undershoot_pct": 4.67,
+        "halo_width_px": 1.5,
+        "elapsed_ms": 43.6
+      },
+      "max_rl_auto": {
+        "mtf50_cy_per_px": 0.3786,
+        "overshoot_pct": 1.95,
+        "undershoot_pct": 1.9,
+        "halo_width_px": 1.75,
+        "elapsed_ms": 45.4
+      },
+      "manual_60": {
+        "mtf50_cy_per_px": 0.5174,
+        "overshoot_pct": 4.78,
+        "undershoot_pct": 5.87,
+        "halo_width_px": 2.0,
+        "elapsed_ms": 35.6
+      }
+    },
+    "dng_compliance": {
+      "linear_16bit_dng": {
+        "ok": true,
+        "demosaic_selected": "none (linear)",
+        "output_res": [
+          768,
+          512
+        ]
+      },
+      "gainmap_and_orientation": {
+        "oriented_shape": [
+          320,
+          240
+        ],
+        "corner_to_center_gainmap_off": 0.697,
+        "corner_to_center_gainmap_on": 0.996
+      },
+      "malformed_handling": {
+        "malformed_empty.dng": {
+          "rejected_gracefully": true,
+          "stderr": "error [/Users/dhui/Documents/Dev/project-luma/research/datasets/synthetic/malformed_empty.dng]: RAW decode error: File t"
+        },
+        "malformed_garbage.dng": {
+          "rejected_gracefully": true,
+          "stderr": "error [/Users/dhui/Documents/Dev/project-luma/research/datasets/synthetic/malformed_garbage.dng]: RAW decode error: rawl"
+        },
+        "malformed_truncated.dng": {
+          "rejected_gracefully": true,
+          "stderr": "error [/Users/dhui/Documents/Dev/project-luma/research/datasets/synthetic/malformed_truncated.dng]: RAW decode error: ra"
+        }
+      }
+    },
+    "auto_scenes": {
+      "scene_night.dng": {
+        "scene_class": "night",
+        "auto_ev": 0.45,
+        "local_adapt": 0.09,
+        "natural_mean_luma": 0.18,
+        "vivid_mean_luma": 0.153
+      },
+      "scene_sunset.dng": {
+        "scene_class": "sunset-warm",
+        "auto_ev": 0.14,
+        "local_adapt": 0.13,
+        "natural_mean_luma": 0.382,
+        "vivid_mean_luma": 0.403
+      },
+      "scene_highkey_snow.dng": {
+        "scene_class": "high-key",
+        "auto_ev": -0.15,
+        "local_adapt": 0.09,
+        "natural_mean_luma": 0.752,
+        "vivid_mean_luma": 0.805
+      },
+      "scene_backlit_hdr.dng": {
+        "scene_class": "backlit-hdr",
+        "auto_ev": 0.92,
+        "local_adapt": 0.28,
+        "natural_mean_luma": 0.319,
+        "vivid_mean_luma": 0.292
+      }
+    }
+  },
+  "real_raw": {
+    "files_evaluated": 6,
+    "results": [
+      {
+        "file": "held_out_leica_dng_1_Leica_M8.dng",
+        "split": "held_out",
+        "camera": "M8 Digital Camera",
+        "sensor_layout": "Bayer (RGGB)",
+        "resolution": [
+          3916,
+          2634
+        ],
+        "scene_class": "backlit-hdr",
+        "auto_ev": 0.45,
+        "luma_natural_ms": 474.5,
+        "luma_vivid_ms": 741.8,
+        "libraw_ms": 292.6,
+        "ciraw_ms": 256.8,
+        "natural_clip_hi_pct": 0.01,
+        "ok": true
+      },
+      {
+        "file": "held_out_leica_dng_2_Leica_M9.dng",
+        "split": "held_out",
+        "camera": "M9 Digital Camera",
+        "sensor_layout": "Bayer (RGGB)",
+        "resolution": [
+          5212,
+          3468
+        ],
+        "scene_class": "backlit-hdr",
+        "auto_ev": 0.45,
+        "luma_natural_ms": 1568.1,
+        "luma_vivid_ms": 2405.4,
+        "libraw_ms": 524.1,
+        "ciraw_ms": 367.4,
+        "natural_clip_hi_pct": 0.0,
+        "ok": true
+      },
+      {
+        "file": "held_out_canon_cr3_1_Canon_EOS_R6.cr3",
+        "split": "held_out",
+        "camera": "Canon EOS R6",
+        "sensor_layout": "Bayer (RGGB)",
+        "resolution": [
+          3408,
+          2272
+        ],
+        "scene_class": "portrait",
+        "auto_ev": 1.22,
+        "luma_natural_ms": 391.1,
+        "luma_vivid_ms": 543.7,
+        "libraw_ms": 204.6,
+        "ciraw_ms": 298.7,
+        "natural_clip_hi_pct": 0.0,
+        "ok": true
+      },
+      {
+        "file": "held_out_fuji_raf_1_Fujifilm_FinePix_S5000.raf",
+        "split": "held_out",
+        "camera": "Fujifilm FinePix S5000",
+        "sensor_layout": "Bayer (GBRG)",
+        "resolution": [
+          2012,
+          1510
+        ],
+        "scene_class": "backlit-hdr",
+        "auto_ev": 0.59,
+        "luma_natural_ms": 143.0,
+        "luma_vivid_ms": 209.0,
+        "libraw_ms": 69.1,
+        "ciraw_ms": 82.01100002042949,
+        "natural_clip_hi_pct": 0.08,
+        "ok": true
+      },
+      {
+        "file": "held_out_olympus_orf_1_Olympus_E-10.orf",
+        "split": "held_out",
+        "camera": "Olympus E-10",
+        "sensor_layout": "Bayer (BGGR)",
+        "resolution": [
+          2240,
+          1680
+        ],
+        "scene_class": "daylight",
+        "auto_ev": 0.41,
+        "luma_natural_ms": 187.6,
+        "luma_vivid_ms": 262.4,
+        "libraw_ms": 112.8,
+        "ciraw_ms": 42.34637494664639,
+        "natural_clip_hi_pct": 0.0,
+        "ok": true
+      },
+      {
+        "file": "held_out_pentax_pef_1_Pentax_K10D.pef",
+        "split": "held_out",
+        "camera": "Pentax K10D",
+        "sensor_layout": "Bayer (RGGB)",
+        "resolution": [
+          3872,
+          2592
+        ],
+        "scene_class": "backlit-hdr",
+        "auto_ev": 1.31,
+        "luma_natural_ms": 519.1,
+        "luma_vivid_ms": 725.2,
+        "libraw_ms": 345.3,
+        "ciraw_ms": 249.7,
+        "natural_clip_hi_pct": 0.27,
+        "ok": true
+      }
+    ]
+  }
+}

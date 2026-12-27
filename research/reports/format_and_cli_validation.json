@@ -1,0 +1,88 @@
+{
+  "source_raw": "dev_google_pixel_dng_2_Google_Pixel_6_Pro.dng",
+  "checks": {
+    "jpeg_srgb": {
+      "ok": true,
+      "size": [
+        1024,
+        770
+      ],
+      "icc": "Luma sRGB IEC61966-2.1",
+      "camera": "Pixel 6 Pro",
+      "software": "Project Luma 0.1.0",
+      "subsampling": "YCbCr4:4:4 (1 1)"
+    },
+    "jpeg_display_p3": {
+      "ok": true,
+      "icc": "Luma Display P3"
+    },
+    "jpeg_strip_metadata_no_icc": {
+      "ok": true
+    },
+    "jpeg_strip_location": {
+      "ok": true,
+      "kept_software": "Project Luma 0.1.0"
+    },
+    "png_8_and_16": {
+      "ok": true,
+      "png8_depth": 8,
+      "png8_icc": "Luma sRGB IEC61966-2.1",
+      "png16_depth": 16,
+      "png16_icc": "Luma Adobe RGB (1998)"
+    },
+    "tiff_8_16_32f": {
+      "ok": true,
+      "dtypes": [
+        "uint8",
+        "uint16",
+        "float32"
+      ],
+      "tif16_icc": "Luma sRGB IEC61966-2.1",
+      "tif32_icc": "Luma Linear Rec. 2020",
+      "tif32_range": [
+        0.0026,
+        0.7836
+      ]
+    },
+    "avif_avifdec": {
+      "ok": true,
+      "size": [
+        660,
+        444
+      ],
+      "psnr_vs_png8_db": 46.0
+    },
+    "webp_pillow": {
+      "ok": true,
+      "size": [
+        660,
+        444
+      ]
+    },
+    "collision_safety": {
+      "ok": true
+    },
+    "batch_recursive_and_fault_isolation": {
+      "ok": true
+    },
+    "stdin_stdout_pipe": {
+      "ok": true,
+      "bytes": 62217
+    },
+    "recipe_reproducibility": {
+      "ok": true,
+      "sha256": "a1ed67ac8c2cfe1f"
+    },
+    "embedded_preview_extract": {
+      "ok": true,
+      "count": 1
+    },
+    "compare_sweep_subcommands": {
+      "ok": true
+    },
+    "raw_immutability": {
+      "ok": true
+    }
+  },
+  "all_passed": true
+}

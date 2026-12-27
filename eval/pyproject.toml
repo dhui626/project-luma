@@ -1,0 +1,11 @@
+[project]
+name = "luma-eval"
+version = "0.1.0"
+description = "Scientific image quality evaluation, synthetic DNG generator, and benchmark suite for Project Luma"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "pillow>=11.0",
+    "tifffile>=2024.9",
+]

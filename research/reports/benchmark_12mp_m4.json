@@ -1,0 +1,77 @@
+{
+  "arch": "aarch64",
+  "decode_ms": 0.0,
+  "engine_version": "0.1.0",
+  "modes": [
+    {
+      "breakdown": {
+        "analysis_auto_ms": 10.998292,
+        "color_calibration_ms": 5.432875,
+        "creative_style_ms": 3.9326659999999998,
+        "decode_ms": 0.0,
+        "demosaic_ms": 23.214375,
+        "denoise_ms": 0.000083,
+        "detail_ms": 23.713958,
+        "encode_ms": 87.853166,
+        "highlight_recovery_ms": 3.005875,
+        "output_transform_ms": 32.599875,
+        "sensor_prep_ms": 19.541667,
+        "tone_map_ms": 39.211458,
+        "total_ms": 251.37175
+      },
+      "median_ms": 252.94416600000002,
+      "p95_ms": 275.632584,
+      "quality_mode": "fast",
+      "runs": 5
+    },
+    {
+      "breakdown": {
+        "analysis_auto_ms": 17.047542,
+        "color_calibration_ms": 5.376875,
+        "creative_style_ms": 3.35975,
+        "decode_ms": 0.0,
+        "demosaic_ms": 134.259625,
+        "denoise_ms": 0.000084,
+        "detail_ms": 33.652333,
+        "encode_ms": 84.83491699999999,
+        "highlight_recovery_ms": 1.539,
+        "output_transform_ms": 31.741208,
+        "sensor_prep_ms": 16.703417,
+        "tone_map_ms": 60.969875,
+        "total_ms": 391.8105
+      },
+      "median_ms": 415.910541,
+      "p95_ms": 472.211,
+      "quality_mode": "normal",
+      "runs": 5
+    },
+    {
+      "breakdown": {
+        "analysis_auto_ms": 24.552,
+        "color_calibration_ms": 5.6552500000000006,
+        "creative_style_ms": 4.52125,
+        "decode_ms": 0.0,
+        "demosaic_ms": 189.041125,
+        "denoise_ms": 0.000041,
+        "detail_ms": 141.448917,
+        "encode_ms": 85.1305,
+        "highlight_recovery_ms": 8.753,
+        "output_transform_ms": 37.994040999999996,
+        "sensor_prep_ms": 18.550875,
+        "tone_map_ms": 194.132292,
+        "total_ms": 714.086417
+      },
+      "median_ms": 669.854791,
+      "p95_ms": 740.000458,
+      "quality_mode": "max",
+      "runs": 5
+    }
+  ],
+  "os": "macos",
+  "resolution": [
+    4000,
+    3000
+  ],
+  "source": "synthetic-12mp (4000x3000 Bayer)",
+  "threads": 10
+}
