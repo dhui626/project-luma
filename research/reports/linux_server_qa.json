@@ -1,0 +1,12 @@
+{
+  "embedded_assets_ok": true,
+  "files_listed": 23,
+  "cold_preview_server_ms": 174.3,
+  "cold_preview_rtt_ms": 840.2,
+  "cached_vivid_server_ms": 289.2,
+  "cached_vivid_rtt_ms": 318.6,
+  "cached_natural_server_ms": 70.8,
+  "cached_natural_rtt_ms": 84.6,
+  "origin_csrf_blocked_403": true,
+  "path_traversal_blocked_403": true
+}

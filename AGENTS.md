@@ -4,8 +4,10 @@
 Build **Luma**, a production-quality, local-first, CLI-first RAW photography development engine with a modern local Web UI. Default user experience: `luma photo.dng` produces an excellent full-resolution sRGB JPEG with zero manual tuning.
 
 ## Environment & Platform Policy
-- **Primary development & verification platform**: macOS (Apple M4, 10-core ARM64, 16 GB RAM, macOS 15.3.1).
-- **Linux compatibility**: Maintain clean, portable source code and Cargo/build/packaging configuration for Linux (`x86_64` and `aarch64`) without macOS-only runtime dependencies in the core binary.
+- **Verified platforms**:
+  - **Linux (`aarch64` & `x86_64`)**: Verified in Ubuntu 24.04.5 LTS (`aarch64` glibc + static `musl`, `x86_64` static-pie `musl`), including `.deb`, portable tarball, zero-sudo `install.sh`, `AppDir`, and GitHub Actions CI (`.github/workflows/ci.yml`).
+  - **macOS**: Verified natively on Apple M4 (10-core ARM64, 16 GB RAM, macOS 15.3.1).
+- **Portability**: 100% pure Rust with zero `unsafe` blocks and zero OS-specific dependencies in the core imaging pipeline.
 - **Offline-first**: Normal `luma` runtime must never require network access, cloud APIs, accounts, or telemetry.
 
 ## Architecture Overview

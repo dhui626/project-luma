@@ -61,5 +61,6 @@ Every status below comes from executed runs against real CC0-1.0 RAW files (SHA-
   - **AVIF** (pure-Rust `ravif`, YCbCr/RGB) — verified by independent `avifdec` (`46.0 dB` PSNR vs 8-bit PNG).
   - **WebP** (pure-Rust `image-webp`) — verified by `Pillow`.
 - **Platform Support**:
-  - **macOS (Apple Silicon ARM64, macOS 15.3.1)**: Primary verified development, benchmark, CLI, and Web UI platform.
-  - **Linux (`x86_64` & `aarch64`)**: 100% pure-Rust workspace with **zero `unsafe` blocks** and **zero macOS-only imports/dependencies** in `crates/`; reproducible build/packaging script provided at `packaging/linux/build-portable.sh`. Runtime verification on native Linux hardware was not performed on this macOS host.
+  - **Linux (`aarch64` & `x86_64`)**: **Verified** in Ubuntu 24.04.5 LTS (`Linux 6.8.0`): 14/14 Cargo tests, 14/14 independent format/CLI checks on both `aarch64-unknown-linux-musl` and `x86_64-unknown-linux-musl` (100% static ELF, zero external `.so` dependencies), **100.000% bit-exact pixel parity** across `aarch64` vs `x86_64` on 4 real camera RAWs, live `luma serve` API + CSRF/traversal security checks, real `sudo dpkg -i` `.deb` install test, zero-sudo `install.sh`, and runnable `AppDir` bundles (`research/reports/linux-verification-report.md`). *(Note: `x86_64` ran under Rosetta 2 `binfmt_misc` inside Linux; bare-metal x86_64 CI runner workflow is provided in `.github/workflows/ci.yml`.)*
+  - **macOS (Apple Silicon ARM64, macOS 15.3.1)**: **Verified** full native CLI, benchmark, visual QA (against LibRaw & Apple `CIRAWFilter`), and live Chromium Web UI verification.
+  - **Windows**: Pure-Rust codebase designed for portability; not yet compiled or runtime-tested on Windows.

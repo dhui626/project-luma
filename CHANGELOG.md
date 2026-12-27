@@ -4,7 +4,21 @@ All notable engineering milestones of Project Luma are documented here.
 
 ## [0.1.0] — 2026-12-27
 
-### Added
+### Added — Full Linux Support & Packaging
+- **Linux XDG & CLI Ergonomics**:
+  - XDG Base Directory user preset discovery (`$XDG_CONFIG_HOME/luma/presets`, `~/.config/luma/presets`, `/usr/share/luma/presets`) across CLI (`luma presets`, `--preset`) and Web UI (`/api/presets`).
+  - Pure-Rust `PATH` lookup in `luma doctor` (zero `which` dependency for minimal Linux distros/containers) plus OS/ABI (`gnu (glibc)` / `musl (static)`), SIMD (`neon`/`sse4.2`/`avx2`/`fma`), `darktable-cli` detection, and user preset directory reporting.
+  - Added `--open` flag to `luma serve` using `xdg-open` on Linux and `open` on macOS.
+  - Guarded macOS `CIRAWFilter` baseline in `eval/baselines.py` with `sys.platform == "darwin"` and added `darktable-cli` Linux baseline support.
+- **Linux Desktop Integration & Packaging (`packaging/linux/`)**:
+  - `luma.desktop` (with RAW MIME types), scalable `luma.svg` icon, and FreeDesktop AppStream `io.github.projectluma.luma.metainfo.xml`.
+  - `build-portable.sh` (supports glibc and 100% static `musl` targets for `aarch64` & `x86_64`), `build-deb.sh` (`arm64` & `amd64` Debian packages), `build-appimage.sh` (relocatable `AppDir` + `appimagetool`), and zero-sudo `install.sh`.
+  - Reproducible GitHub Actions CI & release workflows (`.github/workflows/ci.yml`, `.github/workflows/release.yml`).
+- **Real Linux Runtime Verification (`research/reports/linux-verification-report.md`)**:
+  - Built and executed `aarch64-unknown-linux-gnu`, static `aarch64-unknown-linux-musl`, and static-pie `x86_64-unknown-linux-musl` inside Ubuntu 24.04.5 LTS (`Linux 6.8.0` + Rosetta `binfmt_misc`).
+  - Verified 14/14 Cargo tests, 14/14 independent format/CLI checks on both `aarch64` & `x86_64`, **100.000% bit-exact pixel parity** between `aarch64` and `x86_64` on 4 real RAWs, Linux 12 MP benchmarks (`357.5 / 581.9 / 964.0 ms`), `689.5 MiB` Peak RSS on 12.4 MP Pixel 6 Pro, live `luma serve` (`70.8 ms` cached preview + 403 CSRF/path-traversal blocks), and real `sudo dpkg -i`, `install.sh`, and `AppDir` execution.
+
+### Added — Core Engine, CLI & Web UI
 - **7-Crate Pure-Rust RAW Development Engine** (`luma-core`, `luma-decode`, `luma-color`, `luma-pipeline`, `luma-io`, `luma-server`, `luma-cli`) with zero `unsafe` code, zero neural network dependencies, and 100% offline execution.
 - **Native DNG/TIFF-EP + ITU-T T.81 Lossless JPEG (`SOF3` + `DRI`/`RST0..7`) Decoder** supporting Bayer CFA, Linear DNG (automatic demosaic bypass), Float 16/32-bit DNG, Deflate + Predictors 2 & 3, Lossy JPEG tiles, `OpcodeList` (`GainMap`, `FixVignetteRadial`, `FixBadPixelsList`), `NoiseProfile`, dual-illuminant calibration matrices, and bit-exact embedded preview extraction; paired with `rawler` for `ARW`, `CR2`, `CR3`, `NEF`, `RW2`, `RAF`, `ORF`, and `PEF`.
 - **Scene-Referred Linear Rec.2020 + OKLab/OKLCH Pipeline**:

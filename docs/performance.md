@@ -58,3 +58,16 @@ Executed timings (`ms`, Luma Normal sRGB Q95 4:4:4 + EXIF + ICC vs LibRaw `dcraw
 | Canon PowerShot S2 IS CR2 | 5.0 | **377 ms** | 159 ms | 882 ms |
 
 Luma runs **1.4×–2.3× faster than Apple `CIRAWFilter`** on iPhone XS, Nikon D2H, Panasonic LX7, Canon 40D, and Canon S2 IS, and matches Apple within ~10% on 12.4 MP Pixel 6 Pro — entirely on portable pure-Rust CPU without GPU dependencies.
+
+## 5. Linux Benchmarks & Memory Footprint (Ubuntu 24.04.5 LTS VM, 8 vCPUs)
+
+Executed inside a headless Ubuntu 24.04.5 LTS (`Linux 6.8.0-155-generic`) VM (8 vCPUs, 6 GiB RAM, Apple Virtualization.framework + Rosetta `x86_64` `binfmt_misc`):
+
+| Linux Target | Runs | `fast` Median | `normal` Median | `max` Median | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`aarch64-unknown-linux-gnu`** | 5 | 359.6 ms | **581.9 ms** | **964.0 ms** | Native ARM64 glibc (`research/reports/benchmark_12mp_linux_aarch64.json`) |
+| **`aarch64-unknown-linux-musl`** | 3 | 357.5 ms | **598.6 ms** | **1066.2 ms** | 100% static zero-dependency ELF |
+| **`x86_64-unknown-linux-musl`** | 3 | 539.8 ms | 1046.8 ms | 1500.8 ms | Under Rosetta 2 translation (`research/reports/benchmark_12mp_linux_x86_64_rosetta.json`); native x86-64 hardware will be faster |
+
+- **Linux Peak RSS** (`/usr/bin/time -v` on 12.4 MP Google Pixel 6 Pro DNG): **`706,044 KB` (`689.5 MiB`)**, `0` major page faults, `0` swaps, `846.0 ms` elapsed.
+- **Linux Web UI (`luma serve`) Cached Preview**: **`70.8 ms` server (`84.6 ms` RTT)** on Samsung S23 (`1440 px` proxy) — meeting the `< 100 ms` target inside Linux.

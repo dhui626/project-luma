@@ -1,0 +1,77 @@
+{
+  "arch": "aarch64",
+  "decode_ms": 0.0,
+  "engine_version": "0.1.0",
+  "modes": [
+    {
+      "breakdown": {
+        "analysis_auto_ms": 17.644173,
+        "color_calibration_ms": 11.525795,
+        "creative_style_ms": 5.99193,
+        "decode_ms": 0.0,
+        "demosaic_ms": 147.539949,
+        "denoise_ms": 0.00284,
+        "detail_ms": 41.853766,
+        "encode_ms": 92.16208900000001,
+        "highlight_recovery_ms": 6.378084,
+        "output_transform_ms": 65.584581,
+        "sensor_prep_ms": 41.448903,
+        "tone_map_ms": 67.951661,
+        "total_ms": 510.24678199999994
+      },
+      "median_ms": 472.122027,
+      "p95_ms": 512.3098,
+      "quality_mode": "fast",
+      "runs": 5
+    },
+    {
+      "breakdown": {
+        "analysis_auto_ms": 27.944441,
+        "color_calibration_ms": 11.608582,
+        "creative_style_ms": 7.324071,
+        "decode_ms": 0.0,
+        "demosaic_ms": 246.49570500000002,
+        "denoise_ms": 0.000292,
+        "detail_ms": 116.951948,
+        "encode_ms": 113.404632,
+        "highlight_recovery_ms": 3.713051,
+        "output_transform_ms": 104.918091,
+        "sensor_prep_ms": 32.979786,
+        "tone_map_ms": 123.334967,
+        "total_ms": 797.022294
+      },
+      "median_ms": 773.114489,
+      "p95_ms": 872.27926,
+      "quality_mode": "normal",
+      "runs": 5
+    },
+    {
+      "breakdown": {
+        "analysis_auto_ms": 56.829474999999995,
+        "color_calibration_ms": 7.634143999999999,
+        "creative_style_ms": 6.890745,
+        "decode_ms": 0.0,
+        "demosaic_ms": 531.1990979999999,
+        "denoise_ms": 0.00008499999999999999,
+        "detail_ms": 201.67564499999997,
+        "encode_ms": 86.462712,
+        "highlight_recovery_ms": 12.445645,
+        "output_transform_ms": 59.051515,
+        "sensor_prep_ms": 31.857675,
+        "tone_map_ms": 302.86359699999997,
+        "total_ms": 1304.143437
+      },
+      "median_ms": 1033.662346,
+      "p95_ms": 1587.430335,
+      "quality_mode": "max",
+      "runs": 5
+    }
+  ],
+  "os": "linux",
+  "resolution": [
+    4000,
+    3000
+  ],
+  "source": "synthetic-12mp (4000x3000 Bayer)",
+  "threads": 8
+}

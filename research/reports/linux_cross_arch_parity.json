@@ -1,0 +1,42 @@
+{
+  "dev_samsung_s23_dng_1_Samsung_Galaxy_S23.dng": {
+    "shape": [
+      577,
+      1024,
+      3
+    ],
+    "exact_match_pct": 100.0,
+    "max_u8_diff": 0,
+    "mean_u8_diff": 0.0
+  },
+  "dev_google_pixel_dng_2_Google_Pixel_6_Pro.dng": {
+    "shape": [
+      770,
+      1024,
+      3
+    ],
+    "exact_match_pct": 100.0,
+    "max_u8_diff": 0,
+    "mean_u8_diff": 0.0
+  },
+  "held_out_canon_cr3_1_Canon_EOS_R6.cr3": {
+    "shape": [
+      683,
+      1024,
+      3
+    ],
+    "exact_match_pct": 100.0,
+    "max_u8_diff": 0,
+    "mean_u8_diff": 0.0
+  },
+  "val_panasonic_rw2_1_Panasonic_DMC-LX7.rw2": {
+    "shape": [
+      1024,
+      1024,
+      3
+    ],
+    "exact_match_pct": 100.0,
+    "max_u8_diff": 0,
+    "mean_u8_diff": 0.0
+  }
+}

@@ -56,9 +56,10 @@
 - [x] `val` split compatibility audit (7/7 genuine cameras GREEN; fixed `rawler` RW2 white-level scaling bug)
 - [x] Single-shot unseen `held_out` evaluation (6/6 decoded; Canon R6 CR3 & Pentax K10D PEF clean pass; Leica M8/M9 & vintage Fuji/Olympus limitations documented honestly)
 - [x] Licenses (`MIT`/`Apache-2.0`, `THIRD_PARTY_LICENSES.md`), Homebrew formula (`packaging/homebrew/luma.rb`), portable Linux build script (`packaging/linux/build-portable.sh`), and Final Engineering Report (`research/reports/final-engineering-report.md`)
+- [x] Full Linux (`aarch64` glibc/musl + `x86_64` static musl) build, 14/14 Cargo tests, 14/14 independent format/CLI checks, 100.000% cross-arch real-RAW parity, live `luma serve` QA, `.deb` (`dpkg -i`), `install.sh`, `AppDir`, XDG presets/desktop integration, and GitHub Actions CI/Release workflows (`research/reports/linux-verification-report.md`)
 
 ## v0.2 Future Roadmap
 - [ ] Empirical sub-`WhiteLevel` saturation plateau detection (Leica M8/M9 magenta highlight fix)
 - [ ] Fujifilm SuperCCD 45° deskew, X-Trans Markesteijn demosaicing, vintage Olympus E-series CFA override
 - [ ] Real-device CC0 Samsung S23 Expert RAW JXL DNG 1.7 regression fixture
-- [ ] Native Linux CI runner verification & optional GPU compute backend for 50–100 MP batch workloads
+- [ ] Bare-metal x86_64 Linux benchmark verification & optional GPU compute backend for 50–100 MP batch workloads

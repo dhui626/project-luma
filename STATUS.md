@@ -1,13 +1,16 @@
 # Project Luma — Current Status
 
 **Last updated**: 2026-12-27  
-**Current Release**: **v0.1.0 — Production MVP Complete (Phases 0–10 Verified)**  
-**Primary Verified Platform**: macOS 15.3.1 (Apple M4, 10-core ARM64, 16 GB RAM)  
-**Linux Compatibility**: 100% pure-Rust workspace with zero `unsafe` blocks and zero macOS-only dependencies in `crates/`; reproducible portable Linux build script in `packaging/linux/build-portable.sh` (native Linux runtime not tested on this macOS host).
+**Current Release**: **v0.1.0 — Full macOS + Linux (`aarch64` & `x86_64`) Support Verified**  
+**Verified Platforms**:
+- **macOS 15.3.1** (Apple M4, 10-core ARM64, 16 GB RAM) — native CLI, benchmarks, visual QA, live browser Web UI.
+- **Linux Ubuntu 24.04.5 LTS** (`Linux 6.8.0`, 8 vCPUs, 6 GiB RAM) — native `aarch64` (glibc + static musl) & `x86_64` (static-pie musl via Rosetta `binfmt_misc`), 14/14 Cargo tests, 14/14 format/CLI checks on both archs, 100.000% bit-exact cross-arch real-RAW parity, live `luma serve` QA, `.deb` (`sudo dpkg -i`), portable tarballs, zero-sudo `install.sh`, and runnable `AppDir` bundles (`research/reports/linux-verification-report.md`).
 
 ## Verified Summary
-- **Single Native Binary**: `target/release/luma` (`10 MB`, SHA-256 `88907223244a7e10ef47eae7e93187b1e7c379f864fd1cc2517959cd4e4461cd`), 100% offline, embeds the complete dark-neutral Web UI via `rust-embed`.
-- **Workspace Tests**: `cargo test --workspace --offline` — **13/13 PASS**, zero compiler warnings.
+- **Single Native Binary**:
+  - macOS ARM64: `target/release/luma` (`10 MB`, SHA-256 `a7a95115c5c44d25ba3c37745dfb2f664ff787a1b20cfb0ea2815cb5a5c99f38`)
+  - Linux packages in `dist/` (gitignored): static musl & glibc tarballs + `arm64`/`amd64` `.deb` packages + `AppDir` bundles (all `sha256sum -c` verified).
+- **Workspace Tests**: `cargo test --workspace` — **14/14 PASS** on both macOS ARM64 and Linux `aarch64`, zero compiler warnings.
 - **Performance (Apple M4, 12 MP Bayer -> sRGB JPEG Q95 4:4:4, 5-run median)**:
   - `Fast`: **`232.6 ms`** (target `≤ 250 ms`) — **PASS**
   - `Normal`: **`426.6 ms`** (target `≤ 1000 ms`) — **PASS**
@@ -25,4 +28,4 @@
 1. Empirical sub-`WhiteLevel` highlight saturation plateau detection (fixes Leica M8/M9 pink clipped highlights).
 2. Legacy Fujifilm SuperCCD 45° deskew, X-Trans Markesteijn demosaicing, and vintage Olympus E-series CFA override.
 3. Acquire a verified CC0 Samsung Galaxy S23 Expert RAW JXL DNG 1.7 sample for real-device verification.
-4. Linux CI verification on native `x86_64` / `aarch64` runners.
+4. Bare-metal Linux `x86_64` benchmark run (GitHub Actions CI workflow ready in `.github/workflows/ci.yml`) and optional Windows build verification.

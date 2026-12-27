@@ -28,7 +28,24 @@ One command develops a RAW or DNG photograph into a full-resolution, color-manag
 
 ## Quick Start
 
-### Build from Source (macOS & Linux)
+### Install on Linux (x86_64 & ARM64)
+- **Debian / Ubuntu (`.deb`)**:
+  ```bash
+  ./packaging/linux/build-deb.sh 0.1.0 target/release/luma
+  sudo dpkg -i dist/luma_0.1.0_*.deb
+  ```
+- **Portable Static Tarball & Zero-Sudo User Installer** (works on Ubuntu, Debian, Fedora, Arch, Alpine, NixOS — zero runtime dependencies):
+  ```bash
+  ./packaging/linux/build-portable.sh 0.1.0 x86_64-unknown-linux-musl   # or aarch64-unknown-linux-musl
+  ./packaging/linux/install.sh                                          # installs ~/.local/bin/luma + .desktop + completions
+  ```
+- **AppDir / AppImage**:
+  ```bash
+  ./packaging/linux/build-appimage.sh 0.1.0 target/release/luma
+  ```
+- **User Presets (XDG Base Directory)**: Drop custom `.toml` presets in `~/.config/luma/presets/` (or `$XDG_CONFIG_HOME/luma/presets/`) and invoke with `luma photo.dng --preset <name>`.
+
+### Build from Source (Linux & macOS)
 Requires Rust 1.80+ (`cargo`, `rustc`) — zero external system libraries required:
 ```bash
 cargo build --release --bin luma
@@ -57,8 +74,8 @@ luma ./DCIM -r -o ./developed --jobs 4 --skip-existing --strip-location --templa
 luma photo.dng --compare embedded,natural,vivid -o compare.jpg
 luma photo.dng --sweep exposure=-1:1:0.5 -o sweep.jpg
 
-# 7. Launch the offline local studio Web UI
-luma serve ./photos --port 7860
+# 7. Launch the offline local studio Web UI (add --open to auto-launch browser via xdg-open / open)
+luma serve ./photos --port 7860 --open
 ```
 
 ---
@@ -66,6 +83,7 @@ luma serve ./photos --port 7860
 ## Documentation & Engineering Reports
 
 - [Final Engineering Report (v0.1.0)](research/reports/final-engineering-report.md) — Complete benchmark tables, visual evaluation findings, compatibility matrix, and v0.2 roadmap
+- [Linux Verification & Packaging Report](research/reports/linux-verification-report.md) — Ubuntu 24.04 `aarch64`/`x86_64` tests, 100% cross-arch parity, `.deb`/musl/AppDir verification
 - [Architecture](docs/architecture.md) & [ADR-0001](research/decisions/0001-architecture-and-tech-stack.md)
 - [Color Science](docs/color-science.md) & [Processing Pipeline](docs/pipeline.md)
 - [CLI & Recipe Reference](docs/cli.md)
