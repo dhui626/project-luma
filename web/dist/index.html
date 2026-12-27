@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luma — RAW Development Studio</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top minimal bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Luma</span>
+        <span id="file-title" class="file-title">No photograph loaded</span>
+        <span id="render-badge" class="status-pill" hidden></span>
+      </div>
+
+      <div class="topbar-center">
+        <div class="segmented" role="group" aria-label="Comparison view">
+          <button class="seg-btn active" data-view="developed" title="Developed view">Develop</button>
+          <button class="seg-btn" data-view="split" title="Interactive split curtain (S)">Split</button>
+          <button class="seg-btn" data-view="before" title="Neutral baseline before/after (\)">Before</button>
+          <button class="seg-btn" data-view="embedded" title="Camera embedded JPEG preview">Embedded</button>
+        </div>
+
+        <div class="divider-v"></div>
+
+        <div class="zoom-controls" role="group" aria-label="Zoom">
+          <button id="btn-fit" class="icon-btn active" title="Fit to screen (0)">Fit</button>
+          <button id="btn-100" class="icon-btn" title="100% actual pixels (1)">100%</button>
+          <button id="btn-zoom-out" class="icon-btn" title="Zoom out (-)">−</button>
+          <span id="zoom-readout" class="zoom-readout">Fit</span>
+          <button id="btn-zoom-in" class="icon-btn" title="Zoom in (+)">+</button>
+        </div>
+
+        <div class="divider-v"></div>
+
+        <div class="clip-controls" role="group" aria-label="Clipping indicators">
+          <button id="btn-clip-shadow" class="icon-btn clip-btn" title="Toggle shadow clipping overlay (J)">
+            <span class="dot dot-shadow"></span>Shadows
+          </button>
+          <button id="btn-clip-highlight" class="icon-btn clip-btn" title="Toggle highlight clipping overlay (K)">
+            <span class="dot dot-highlight"></span>Highlights
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-undo" class="icon-btn" disabled title="Undo (Cmd/Ctrl+Z)">Undo</button>
+        <button id="btn-redo" class="icon-btn" disabled title="Redo (Cmd/Ctrl+Shift+Z)">Redo</button>
+        <button id="btn-copy-cli" class="ghost-btn" title="Copy exact reproducible CLI command">Copy CLI</button>
+        <button id="btn-open-export" class="primary-btn">Export</button>
+      </div>
+    </header>
+
+    <!-- Main studio area -->
+    <div class="workspace">
+      <!-- Center photographic canvas -->
+      <main class="stage" id="drop-zone">
+        <div id="empty-state" class="empty-state">
+          <div class="empty-ring" aria-hidden="true"></div>
+          <h2>Drop a RAW or DNG photograph</h2>
+          <p>All processing runs locally and offline on your machine. Original files are never modified.</p>
+          <label class="upload-trigger">
+            <input id="file-input" type="file" accept=".dng,.arw,.cr2,.cr3,.nef,.raf,.rw2,.orf,.pef,.srw,.raw,.tif,.tiff" multiple hidden />
+            Select RAW Files
+          </label>
+        </div>
+
+        <div id="viewport" class="viewport" hidden>
+          <div id="canvas-transform" class="canvas-transform">
+            <canvas id="main-canvas"></canvas>
+            <div id="split-overlay" class="split-overlay" hidden>
+              <canvas id="compare-canvas"></canvas>
+            </div>
+          </div>
+          <div id="split-handle" class="split-handle" hidden>
+            <div class="split-grip" aria-label="Drag split divider"></div>
+            <span class="split-tag split-tag-left" id="split-left-label">Before</span>
+            <span class="split-tag split-tag-right">Luma</span>
+          </div>
+          <div id="loading-bar" class="loading-bar" hidden></div>
+        </div>
+
+        <!-- Bottom Filmstrip -->
+        <section class="filmstrip-bar" id="filmstrip-bar">
+          <div class="filmstrip-header">
+            <span id="filmstrip-count">0 files</span>
+            <label class="filmstrip-add">
+              <input id="file-input-strip" type="file" accept=".dng,.arw,.cr2,.cr3,.nef,.raf,.rw2,.orf,.pef,.srw,.raw" multiple hidden />
+              + Add RAW
+            </label>
+          </div>
+          <div id="filmstrip" class="filmstrip" role="listbox" aria-label="Photographs"></div>
+        </section>
+      </main>
+
+      <!-- Right minimalist inspector panel -->
+      <aside class="inspector">
+        <!-- Histogram + Exposure info -->
+        <section class="panel-section hist-section">
+          <div class="hist-wrap">
+            <canvas id="hist-canvas" width="288" height="76"></canvas>
+            <div class="hist-meta">
+              <span id="meta-camera" class="meta-camera">—</span>
+              <span id="meta-exif" class="meta-exif">—</span>
+            </div>
+            <div class="hist-stats">
+              <span id="stat-scene">Auto ready</span>
+              <span id="stat-clip"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Rendering Mode & Quality -->
+        <section class="panel-section">
+          <div class="section-row">
+            <span class="section-label">Look</span>
+            <button id="btn-reset-all" class="link-btn">Reset All</button>
+          </div>
+          <div class="segmented segmented-full" id="mode-group">
+            <button class="seg-btn active" data-mode="natural">Natural</button>
+            <button class="seg-btn" data-mode="vivid">Vivid</button>
+          </div>
+
+          <div class="slider-row compact">
+            <div class="slider-head">
+              <label for="sl-strength">Strength</label>
+              <button class="val-btn" data-reset="strength" id="val-strength">100</button>
+            </div>
+            <input id="sl-strength" type="range" min="0" max="100" step="1" value="100" />
+          </div>
+
+          <div class="section-row top-gap">
+            <span class="section-label">Quality</span>
+            <div class="segmented segmented-sm" id="quality-group">
+              <button class="seg-btn" data-q="fast">Fast</button>
+              <button class="seg-btn active" data-q="normal">Normal</button>
+              <button class="seg-btn" data-q="max">Max</button>
+            </div>
+          </div>
+
+          <div class="toggle-grid">
+            <label class="toggle-chip">
+              <input type="checkbox" id="chk-auto" checked />
+              <span>Auto Develop</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chk-local" checked />
+              <span>Local Tone</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Presets -->
+        <section class="panel-section">
+          <div class="section-row">
+            <span class="section-label">Preset</span>
+            <select id="preset-select" class="select-input">
+              <option value="">Custom / Default</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Tone & Light -->
+        <section class="panel-section">
+          <div class="section-row"><span class="section-label">Light</span></div>
+          <div id="sliders-light" class="sliders-stack"></div>
+        </section>
+
+        <!-- Color -->
+        <section class="panel-section">
+          <div class="section-row"><span class="section-label">Color</span></div>
+          <div id="sliders-color" class="sliders-stack"></div>
+        </section>
+
+        <!-- Detail & Presence -->
+        <section class="panel-section">
+          <div class="section-row"><span class="section-label">Detail</span></div>
+          <div id="sliders-detail" class="sliders-stack"></div>
+        </section>
+
+        <!-- Progressive Disclosure: Advanced Algorithms -->
+        <details class="panel-details">
+          <summary>Advanced Algorithms</summary>
+          <div class="details-body">
+            <label class="field-row">
+              <span>Demosaic</span>
+              <select id="alg-demosaic" class="select-input">
+                <option value="auto">Auto</option>
+                <option value="rcd">RCD</option>
+                <option value="amaze">AMaZE</option>
+                <option value="lmmse">LMMSE</option>
+                <option value="vng">VNG</option>
+                <option value="bilinear">Bilinear</option>
+              </select>
+            </label>
+            <label class="field-row">
+              <span>Highlights</span>
+              <select id="alg-hl" class="select-input">
+                <option value="auto">Auto</option>
+                <option value="inpaint-opposed">Inpaint Opposed</option>
+                <option value="guided-laplacian">Guided Laplacian</option>
+                <option value="ratio">Ratio</option>
+                <option value="clip">Clip</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+            <label class="field-row">
+              <span>Tone Map</span>
+              <select id="alg-tm" class="select-input">
+                <option value="auto">Auto (AgX)</option>
+                <option value="agx">AgX</option>
+                <option value="sigmoid">Sigmoid</option>
+                <option value="filmic">Filmic</option>
+                <option value="reinhard">Reinhard</option>
+                <option value="linear">Linear</option>
+              </select>
+            </label>
+            <label class="field-row">
+              <span>White Balance</span>
+              <select id="alg-wb" class="select-input">
+                <option value="camera">Camera</option>
+                <option value="auto">Auto (Conservative)</option>
+                <option value="robust-neutral">Robust Neutral</option>
+                <option value="shades-of-gray">Shades of Gray</option>
+                <option value="gray-world">Gray World</option>
+                <option value="gray-edge">Gray Edge</option>
+              </select>
+            </label>
+            <label class="field-row">
+              <span>Denoise Mode</span>
+              <select id="alg-dn" class="select-input">
+                <option value="auto">Auto</option>
+                <option value="fast">Fast</option>
+                <option value="wavelet">Wavelet</option>
+                <option value="wavelet-nlm">Wavelet + NLM</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+          </div>
+        </details>
+
+        <!-- Progressive Disclosure: Recipe & CLI -->
+        <details class="panel-details">
+          <summary>Recipe &amp; CLI</summary>
+          <div class="details-body">
+            <code id="cli-preview" class="cli-box">luma photo.dng</code>
+            <div class="btn-row">
+              <button id="btn-export-recipe" class="ghost-btn sm">Download Recipe</button>
+              <label class="ghost-btn sm">
+                <input id="recipe-import-input" type="file" accept=".toml" hidden />
+                Import Recipe
+              </label>
+            </div>
+          </div>
+        </details>
+
+        <!-- Progressive Disclosure: Analysis & Metadata -->
+        <details class="panel-details">
+          <summary>Scene Analysis &amp; Metadata</summary>
+          <div class="details-body">
+            <dl id="explain-list" class="explain-list"></dl>
+          </div>
+        </details>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Export Modal -->
+  <div id="export-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="export-title">
+      <div class="modal-head">
+        <h3 id="export-title">Export Photograph</h3>
+        <button id="btn-close-export" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-row">
+          <span>Format</span>
+          <select id="exp-format" class="select-input">
+            <option value="jpeg">JPEG</option>
+            <option value="png">PNG</option>
+            <option value="tiff">TIFF</option>
+            <option value="avif">AVIF</option>
+            <option value="webp">WebP</option>
+          </select>
+        </label>
+        <label class="field-row">
+          <span>Color Space</span>
+          <select id="exp-colorspace" class="select-input">
+            <option value="srgb">sRGB</option>
+            <option value="display-p3">Display P3</option>
+            <option value="adobe-rgb">Adobe RGB</option>
+            <option value="rec2020">Rec. 2020</option>
+          </select>
+        </label>
+        <label class="field-row">
+          <span>Bit Depth</span>
+          <select id="exp-depth" class="select-input">
+            <option value="Bit8">8-bit</option>
+            <option value="Bit16">16-bit (PNG/TIFF)</option>
+            <option value="Float32">32-bit Float (TIFF)</option>
+          </select>
+        </label>
+        <div class="slider-row compact">
+          <div class="slider-head">
+            <label for="exp-quality">Compression Quality</label>
+            <span id="val-exp-quality" class="mono">95</span>
+          </div>
+          <input id="exp-quality" type="range" min="50" max="100" step="1" value="95" />
+        </div>
+        <div class="toggle-grid">
+          <label class="toggle-chip">
+            <input type="checkbox" id="exp-strip-loc" />
+            <span>Strip GPS Location</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="exp-strip-meta" />
+            <span>Strip All Metadata</span>
+          </label>
+        </div>
+        <div id="export-progress" class="export-progress" hidden></div>
+      </div>
+      <div class="modal-foot">
+        <button id="btn-export-batch" class="ghost-btn">Batch Export All</button>
+        <button id="btn-export-current" class="primary-btn">Export Current</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

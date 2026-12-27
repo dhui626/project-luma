@@ -1,0 +1,31 @@
+# Rust build artifacts
+/target/
+Cargo.lock.bak
+
+# Python research/eval environment
+/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Web UI dev artifacts (embedded dist is committed or built cleanly)
+/web/node_modules/
+/web/.vite/
+
+# Large external RAW datasets and temporary eval outputs
+/research/datasets/files/
+/research/datasets/cache/
+/research/datasets/ciraw_cache/
+/research/datasets/synthetic/*.dng
+/research/datasets/synthetic/*.npy
+/eval/.venv/
+/dist/
+/research/experiments/*/outputs/
+/research/reports/tmp/
+
+# OS & editor files
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/

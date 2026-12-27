@@ -1,0 +1,8 @@
+[package]
+name = "luma-color"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+luma-core.workspace = true

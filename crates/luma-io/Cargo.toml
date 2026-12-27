@@ -1,0 +1,17 @@
+[package]
+name = "luma-io"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+luma-core.workspace = true
+luma-color.workspace = true
+jpeg-encoder.workspace = true
+png.workspace = true
+tiff.workspace = true
+ravif.workspace = true
+rgb.workspace = true
+image-webp.workspace = true
+flate2.workspace = true
+rayon.workspace = true

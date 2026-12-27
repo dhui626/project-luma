@@ -1,0 +1,13 @@
+[package]
+name = "luma-pipeline"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+luma-core.workspace = true
+luma-color.workspace = true
+rayon.workspace = true
+
+[dev-dependencies]
+toml.workspace = true
